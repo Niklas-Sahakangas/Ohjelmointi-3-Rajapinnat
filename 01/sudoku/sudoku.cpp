@@ -60,18 +60,20 @@ void Sudoku::print()
 void Sudoku::set(int i, int j, char c)
 {
     vector <char> valuable_C = {' ', '1','2','3','4','5','6','7','8','9'};
-    if(find(valuable_C.begin(), valuable_C.end(), c) == valuable_C.end()){
-        cout << "Trying to set illegal character "<< c <<" to (" << i << ", " << j << ")" << endl;
+
+    if (i < 0 or i > 8 or j < 0 or j > 8)
+    {
+        cout << "Trying to access illegal cell (" << i << ", " << j << ")!" << endl;
         return;
     }
-    if (i >= 0 and i < 9 and j >= 0 and j < 9)
+    else if (find(valuable_C.begin(), valuable_C.end(), c) == valuable_C.end())
     {
-        grid_[i][j] = c;
+        cout << "Trying to set illegal character "<< c <<" to (" << i << ", " << j << ")!" << endl;
         return;
     }
     else
     {
-        cout << "Trying to access illegal cell (" << i << ", " << j << ")" << endl;
+        grid_[i][j] = c;
         return;
     }
 }
