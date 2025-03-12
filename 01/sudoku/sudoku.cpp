@@ -78,22 +78,35 @@ void Sudoku::set(int i, int j, char c)
     }
 }
 
+
 bool Sudoku::check()
 {
+    bool has_duplicate_columns = false;
+    int duplicate_columns = 0;
+
+    bool has_duplicate_rows = false;
+    int duplicate_rows = 0;
+
+    bool has_duplicate_blocks = false;
+
     // Tarkistetaan rivit ja sarakkeet
     for (unsigned int i = 0; i < SIZE; ++i)
     {
-        std::set <char> row, col;
+        std::set<char> row, col;
         for (unsigned int j = 0; j < SIZE; ++j)
         {
+            // Tarkistetaan rivit
             if (grid_[i][j] != ' ' && !row.insert(grid_[i][j]).second){
-                cout << "Row " << i << " has multiple " << grid_[i][j] <<"'s!"<< endl;
-                return false; // Duplikaatti rivillä
+                cout << "Row " << i << " has multiple " << grid_[i][j] << "'s!" << endl;
+                has_duplicate_rows = true;
+                duplicate_rows = std::max(duplicate_rows, grid_[i][j] - '0'); // Muunnetaan merkki numeroksi
             }
 
+            // Tarkistetaan sarakkeet
             if (grid_[j][i] != ' ' && !col.insert(grid_[j][i]).second){
-                cout << "Column " << j << " has multiple " << grid_[i][j] <<"'s!"<< endl;
-                return false; // Duplikaatti sarakkeessa
+                cout << "Column " << i << " has multiple " << grid_[j][i] << "'s!" << endl;
+                has_duplicate_columns = true;
+                duplicate_columns = std::max(duplicate_columns, grid_[j][i] - '0');
             }
         }
     }
@@ -110,7 +123,7 @@ bool Sudoku::check()
                 {
                     char c = grid_[blockRow + i][blockCol + j];
                     if (c != ' ' && !block.insert(c).second){
-                        cout << "Block at " << "("<<i<<", "<< j<<") has multiple " << grid_[i][j] << "'s" << endl;
+                        cout << "Block at (" << blockRow + i << ", " << blockCol + j << ") has multiple " << c << "'s" << endl;
                         return false; // Duplikaatti lohkossa
                     }
                 }
@@ -118,5 +131,5 @@ bool Sudoku::check()
         }
     }
 
-    return true; // Sudoku on kelvollinen
+    return !(has_duplicate_columns || has_duplicate_rows || has_duplicate_blocks);
 }
