@@ -36,6 +36,30 @@ double mean(const string& input)  // Don't change the function definition!
 {
     // TODO: Write mean function code here.
     // Must throw invalid_argument and domain_error on applicaple errors
+
+    vector <string> numbers = split(input,' ', true);
+
+    if (numbers.empty()){
+        throw domain_error("domain_error: No numbers");
+    }
+
+    double number = 0.0;
+    double count = 0.0;
+
+    for (const string &numb : numbers){
+
+        try {
+            number += stod(numb);
+            count += 1.0;
+
+        }  catch (const invalid_argument&) {
+            throw invalid_argument("invalid_argument: stod");
+        }
+    }
+    if (count == 0) {
+        throw domain_error("domain_error: No valid numbers");
+    }
+    return number/count;
 }
 
 
@@ -47,6 +71,23 @@ int main()
 {
     // TODO: Write main function code here
     //       (including try-catch block to catch the thrown exceptions)
+    string input;
+    cout << "Enter numbers: ";
+    getline(cin, input);
+
+    try {
+        double avg = mean(input);
+        cout << "Mean: " << avg << endl;
+    }
+    catch (const invalid_argument& e)
+    {
+        cout << e.what() << endl;
+    }
+    catch(const domain_error& e)
+    {
+        cout << e.what() <<endl;
+    }
+
     return 0;
 }
 // Don't remove! Needed for tests.
