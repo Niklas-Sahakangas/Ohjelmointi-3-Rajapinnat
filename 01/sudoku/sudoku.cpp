@@ -79,57 +79,75 @@ void Sudoku::set(int i, int j, char c)
 }
 
 
+
+
 bool Sudoku::check()
 {
-    bool has_duplicate_columns = false;
-    int duplicate_columns = 0;
-
-    bool has_duplicate_rows = false;
-    int duplicate_rows = 0;
-
-    bool has_duplicate_blocks = false;
-
-    // Tarkistetaan rivit ja sarakkeet
+    // **Tarkistetaan rivit**
     for (unsigned int i = 0; i < SIZE; ++i)
     {
-        std::set<char> row, col;
+        std::set<char> row;
+        char smallest_duplicate = '9' + 1; // Asetetaan arvoa suurempi kuin suurin mahdollinen numero
+
         for (unsigned int j = 0; j < SIZE; ++j)
         {
-            // Tarkistetaan rivit
-            if (grid_[i][j] != ' ' && !row.insert(grid_[i][j]).second){
-                cout << "Row " << i << " has multiple " << grid_[i][j] << "'s!" << endl;
-                has_duplicate_rows = true;
-                duplicate_rows = std::max(duplicate_rows, grid_[i][j] - '0'); // Muunnetaan merkki numeroksi
+            char c = grid_[i][j];
+            if (c != ' ' && !row.insert(c).second) {
+                smallest_duplicate = min(smallest_duplicate, c);
             }
+        }
 
-            // Tarkistetaan sarakkeet
-            if (grid_[j][i] != ' ' && !col.insert(grid_[j][i]).second){
-                cout << "Column " << i << " has multiple " << grid_[j][i] << "'s!" << endl;
-                has_duplicate_columns = true;
-                duplicate_columns = std::max(duplicate_columns, grid_[j][i] - '0');
-            }
+        if (smallest_duplicate <= '9') { // Jos löytyi duplikaatti
+            cout << "Row " << i << " has multiple " << smallest_duplicate << "'s!" << endl;
+            return false;
         }
     }
 
-    // Tarkistetaan 3x3-lohkot
+    // **Tarkistetaan sarakkeet**
+    for (unsigned int j = 0; j < SIZE; ++j)
+    {
+        std::set<char> col;
+        char smallest_duplicate = '9' + 1;
+
+        for (unsigned int i = 0; i < SIZE; ++i)
+        {
+            char c = grid_[i][j];
+            if (c != ' ' && !col.insert(c).second) {
+                smallest_duplicate = min(smallest_duplicate, c);
+            }
+        }
+
+        if (smallest_duplicate <= '9') {
+            cout << "Column " << j << " has multiple " << smallest_duplicate << "'s!" << endl;
+            return false;
+        }
+    }
+
+    // **Tarkistetaan 3x3-lohkot**
     for (unsigned int blockRow = 0; blockRow < SIZE; blockRow += BLOCK_SIZE)
     {
         for (unsigned int blockCol = 0; blockCol < SIZE; blockCol += BLOCK_SIZE)
         {
             std::set<char> block;
+            char smallest_duplicate = '9' + 1;
+
             for (unsigned int i = 0; i < BLOCK_SIZE; i++)
             {
                 for (unsigned int j = 0; j < BLOCK_SIZE; j++)
                 {
                     char c = grid_[blockRow + i][blockCol + j];
-                    if (c != ' ' && !block.insert(c).second){
-                        cout << "Block at (" << blockRow + i << ", " << blockCol + j << ") has multiple " << c << "'s" << endl;
-                        return false; // Duplikaatti lohkossa
+                    if (c != ' ' && !block.insert(c).second) {
+                        smallest_duplicate = min(smallest_duplicate, c);
                     }
                 }
+            }
+
+            if (smallest_duplicate <= '9') {
+                cout << "Block at (" << blockRow << ", " << blockCol << ") has multiple " << smallest_duplicate << "'s!" << endl;
+                return false;
             }
         }
     }
 
-    return !(has_duplicate_columns || has_duplicate_rows || has_duplicate_blocks);
+    return true; // Sudoku on laillinen
 }
