@@ -173,19 +173,18 @@ bool TwoWayList::insert_in_numerical_order(int insertable_item) {
     return true;
 }
 
-void TwoWayList::remove_duplicates(){
+void TwoWayList::remove_duplicates() {
+    if (length() < 2) return;
 
     shared_ptr<List_item> current = first_;
     while (current != nullptr) {
         shared_ptr<List_item> runner = current->next;
         while (runner != nullptr) {
+            shared_ptr<List_item> next_runner = runner->next;
             if (runner->data == current->data) {
-                shared_ptr<List_item> duplicate = runner;
-                runner = runner->next;
-                remove_value(duplicate->data);
-            } else {
-                runner = runner->next;
+                remove_value(runner->data);
             }
+            runner = next_runner;
         }
         current = current->next;
     }
