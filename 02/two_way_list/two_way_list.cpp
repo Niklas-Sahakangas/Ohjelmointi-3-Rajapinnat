@@ -1,7 +1,6 @@
 #include "two_way_list.hh"
 #include <iostream>
 #include <memory>
-#include <vector>
 
 using namespace std;
 
@@ -38,7 +37,6 @@ void TwoWayList::print() const {
 
     while ( printable_ptr != nullptr ) {
         cout << printable_ptr->data << " ";
-
         printable_ptr = printable_ptr->next;
     }
 
@@ -52,7 +50,6 @@ void TwoWayList::print_reverse() const {
 
     while ( printable_ptr != nullptr ) {
         cout << printable_ptr->data << " ";
-
         printable_ptr = printable_ptr->prev.lock();
     }
 
@@ -60,116 +57,89 @@ void TwoWayList::print_reverse() const {
 }
 
 bool TwoWayList::remove_value(int removable_item) {
-    if ( length() == 0 ) {
+    if (length() == 0) {
         return false;
     }
 
     shared_ptr<List_item> removable_ptr = first_;
 
-    while ( true ) {
-        if ( removable_ptr->data == removable_item ) {
-            break;         // Removable value found.
-
-        } else if ( removable_ptr->data > removable_item ) {
-            return false;  // Value cannot lie in the rest of the list.
-
-        } else if ( removable_ptr->next == nullptr ) {
-            return false;  // Last element processed.
-
-        } else {
-            removable_ptr = removable_ptr->next;
+    while (removable_ptr != nullptr) {
+        if (removable_ptr->data == removable_item) {
+            break;
         }
+        removable_ptr = removable_ptr->next;
     }
 
-    // At this point, we have found the removable value
-    // and removable_ptr points to it.
+    if (!removable_ptr) {
+        return false;  // Arvoa ei löytynyt
+    }
 
-    // Removable element is the only element of the list.
-    if ( removable_ptr == last_.lock() ) {
-
+    // Ainoa alkio listassa
+    if (first_ == removable_ptr && last_.lock() == removable_ptr) {
         first_ = nullptr;
-        last_.lock() = nullptr;
-
-        // Removable element is the first element of the list.
-    } else if ( removable_ptr == first_ ) {
-
+        last_.reset();
+    }
+    // Poistetaan ensimmäinen alkio
+    else if (first_ == removable_ptr) {
         first_ = first_->next;
-        first_->prev.lock() = nullptr;
-
-        // Removable element is the last element of the list.
-    } else if ( removable_ptr == last_.lock() ) {
-
-        last_ = last_.lock()->prev;
+        first_->prev.reset();
+    }
+    // Poistetaan viimeinen alkio
+    else if (last_.lock() == removable_ptr) {
+        last_ = removable_ptr->prev;
         last_.lock()->next = nullptr;
-
-        // Removable element lies between the first and the last element.
-    } else {
-
+    }
+    // Poistetaan keskeltä
+    else {
         removable_ptr->prev.lock()->next = removable_ptr->next;
         removable_ptr->next->prev = removable_ptr->prev;
     }
 
     --count_;
-
     return true;
 }
 
 bool TwoWayList::insert_in_numerical_order(int insertable_item) {
     shared_ptr<List_item> insertable_ptr = make_shared<List_item>();
-
     insertable_ptr->data = insertable_item;
 
-    // Inserting to an empty list
-    if ( length() == 0 ) {
-
+    // Tyhjä lista
+    if (length() == 0) {
         insertable_ptr->next = nullptr;
-        insertable_ptr->prev.lock() = nullptr;
-
+        insertable_ptr->prev.reset();
         first_ = insertable_ptr;
         last_ = insertable_ptr;
-
-        // Inserting to the front of the list
-    } else if ( insertable_item <= first_->data ) {
-
+    }
+    // Lisätään listan alkuun
+    else if (insertable_item <= first_->data) {
         insertable_ptr->next = first_;
-        insertable_ptr->prev.lock() = nullptr;
-
-        first_->prev.lock() = insertable_ptr;
+        insertable_ptr->prev.reset();
+        first_->prev = insertable_ptr;
         first_ = insertable_ptr;
-
-        // Inserting to the back of the list
-    } else if ( insertable_item >= last_.lock()->data ) {
-
+    }
+    // Lisätään listan loppuun
+    else if (insertable_item >= last_.lock()->data) {
         insertable_ptr->next = nullptr;
         insertable_ptr->prev = last_;
-
         last_.lock()->next = insertable_ptr;
         last_ = insertable_ptr;
+    }
+    // Lisätään keskelle
+    else {
+        shared_ptr<List_item> current_ptr = first_;
 
-        // Inserting in the middle of the list
-    } else {
-        shared_ptr<List_item>
-                current_ptr = first_;
-
-        // Finding out the first element, the value of which is greater
-        // or equal to insertable_item
-        while ( current_ptr->data < insertable_item ) {
+        while (current_ptr->data < insertable_item) {
             current_ptr = current_ptr->next;
         }
-
-        // Now current_ptr points to the first one of such elements in the list
-        // that have greater value than insertable_item:
-        // the new element will be inserted in the front of it.
 
         insertable_ptr->next = current_ptr;
         insertable_ptr->prev = current_ptr->prev;
 
-        insertable_ptr->prev.lock()->next = insertable_ptr;
-        insertable_ptr->next->prev = insertable_ptr;
+        current_ptr->prev.lock()->next = insertable_ptr;
+        current_ptr->prev = insertable_ptr;
     }
 
     ++count_;
-
     return true;
 }
 
@@ -177,15 +147,31 @@ void TwoWayList::remove_duplicates() {
     if (length() < 2) return;
 
     shared_ptr<List_item> current = first_;
-    while (current != nullptr) {
-        shared_ptr<List_item> runner = current->next;
-        while (runner != nullptr) {
-            shared_ptr<List_item> next_runner = runner->next;
-            if (runner->data == current->data) {
-                remove_value(runner->data);
+
+    while (current != nullptr && current->next != nullptr) {
+        if (current->data == current->next->data) {
+            // Tallenna poistettava solmu
+            shared_ptr<List_item> duplicate = current->next;
+
+            // Yhdistä nykyinen solmu ohittamalla duplikaatti
+            current->next = duplicate->next;
+
+            // Päivitä seuraavan solmun prev-osoitin, jos se ei ole nullptr
+            if (duplicate->next) {
+                duplicate->next->prev = current;
             }
-            runner = next_runner;
+            // Jos poistettiin viimeinen alkio, päivitä last_
+            else {
+                last_ = current;
+            }
+
+            --count_;
         }
-        current = current->next;
+        else {
+            // Siirrytään eteenpäin vain, jos ei poistettu solmua
+            current = current->next;
+        }
     }
 }
+
+

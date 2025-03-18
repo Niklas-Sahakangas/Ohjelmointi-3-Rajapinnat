@@ -14,6 +14,7 @@ int main() {
 
     test_list.insert_in_numerical_order(10); test_list.print();
     test_list.insert_in_numerical_order(0);  test_list.print();
+    test_list.remove_duplicates(); test_list.print();
 
     test_list.insert_in_numerical_order(4);  test_list.print();
     test_list.insert_in_numerical_order(6);  test_list.print();
@@ -29,7 +30,6 @@ int main() {
     test_list.remove_value(0);  test_list.print();
     test_list.remove_value(10); test_list.print();
     test_list.remove_value(5);  test_list.print();
-
 
     return EXIT_SUCCESS;
 }
