@@ -15,7 +15,7 @@ ServiceData::~ServiceData()
 bool ServiceData::makeService(const Service &service, int kilometres)
 {
     if (services_.count(kilometres) > 0){
-        cout << "Error: already serviced with the same kilometers" << endl;
+        cout << "Error: already serviced with the same kilometres" << endl;
         return false;
     }
 
@@ -27,13 +27,13 @@ void ServiceData::print() const
 {
     for (const auto& [km, service] : services_)
     {
-        cout << "* Kilometres driven " << km << " until " << service.date_ << endl;
+        cout << "* Kilometeres driven " << km << " until " << service.date_ << endl;
         for (const auto& operation : service.operations_)
         {
             cout << "  --- " << operation << endl;
         }
-    cout << "" << endl;
     }
+    cout << ""<< endl;
 }
 
 const std::map<int, Service> &ServiceData::getServices() const
