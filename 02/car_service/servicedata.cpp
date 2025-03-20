@@ -27,7 +27,7 @@ void ServiceData::print() const
 {
     for (const auto& [km, service] : services_)
     {
-        cout << "* Kilometeres driven " << km << " until " << service.date_ << endl;
+        cout << "* Kilometres driven " << km << " until " << service.date_ << endl;
         for (const auto& operation : service.operations_)
         {
             cout << "  --- " << operation << endl;
