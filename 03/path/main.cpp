@@ -1,3 +1,30 @@
+/* Polku
+ *
+ * Kuvaus:
+ *  Ohjelma toteuttaa Polku-älypelin. Pelilauta on kooltaan ROWS x COLUMNS
+ * (5x4), ja joka kierroksella pelaaja antaa lähtö- ja kohdepisteet (yhteensä
+ * neljä lukua), minkä jälkeen kyseinen nappula siirretään kohdepisteeseen
+ * (mikäli mahdollista). Ohjelma tarkistaa, voidaanko käyttäjän antama siirto
+ * tehdä.
+ *  Aluksi kaikki vihreät nappulat ovat ylimmällä rivillä ja kaikki punaiset
+ * nappulat alimmalla. Peli päättyy, kun kaikki vihreät nappulat on siirretty
+ * alimmalle riville ja kaikki punaiset ylimmälle. Nappulat eivät saa hyppiä
+ * toistensa yli.
+ *  Pelilauta piirretään niin, että 'G' tarkoittaa vihreää (green) nappulaa,
+ * 'R' punaista (red) nappulaa, 'o' tyhjää kohtaa ja välilyönti kohtaa, joka
+ * ei ole käytössä.
+ *
+ * Ohjelman kirjoittaja
+ * Nimi: Niklas Sahakangas
+ * Opiskelijanumero:
+ * Käyttäjätunnus: sknisa
+ * E-Mail: niklas.sahakangas@tuni.fi
+ * Palautteen kieli (fi/en): fi
+ *
+ * Huomioita ohjelmasta ja sen toteutuksesta:
+ *
+ * */
+
 #include "gameboard.hh"
 #include <iostream>
 

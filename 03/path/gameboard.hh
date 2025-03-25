@@ -28,30 +28,42 @@ struct Location
 class GameBoard
 {
 public:
-    // Constructor
+    /* Funktiossa alustetaan pelilauta siten, että jokainen paikka johon pelinappula
+     * voidaan asettaa on nullptr ja kaikki muu pelilaudalla alustetaan välilyönti-
+     * merkillä.
+     */
     GameBoard();
+
 
     // Destructor
     virtual ~GameBoard();
 
-    // Fill the gameboard initially: all green buttons are put on the top row
-    // and all red buttons on the bottom rows, other locations are nullptrs.
+
+    /* Funktiossa alustetaan pelilauta alkutilanteeseen, jossa vihreät ja punaiset
+     * pelinappulat ovat omilla riveillään. Jokainen pelinappula alustetaan
+     * unique_ptr:iksi.
+     */
     void initialFill();
 
-    // Print the gameboard.
+
+    /* Funktiossa tulostetaan pelilaudan tilanne halutussa muodossa.
+     */
     void print() const;
 
-    // Return true, if the game is over, i.e. if all red buttons are on the
-    // top row and all green buttons are on the bottom row.
+    /*Funktio palauttaa true jos kaikki ensimmäisen rivin alkiot ovat punaisia
+     * ja kaikki viimeisen rivin alkiot ovat vihreitä. Funktio siis palauttaa
+     * tiedon onko peli päättynyt.
+     */
     bool isGameOver() const;
 
-    // Check the validity of given locations. To be valid, a location must be
-    // inside the gameboard, it must not be an unused location, and the start
-    // must have a button, and the destination must not have a button.
-    // (Implicitly also check that p1 and p2 are not the same points.)
-    // Returns true, if both the given locations are valid.
+
+    /* Funktio tarkastaa sopiiko syötetty piste. Syöte sopii, jos se on pelialueella
+     * ja alkupisteessä on pelinappula, sekä toinen piste on tyhjä (nullptr). Jos ehdot
+     * täyttyy palautetaan true.
+     */
     bool isValidLocations(const Location& start,
                           const Location& destination) const;
+
 
     // If possible, move a button from the start location to the destination
     // one. A move may consists of horizontal and vertical steps.
@@ -59,8 +71,10 @@ public:
     // the given locations.
     bool move(const Location& start, const Location& destination);
 
+
 private:
-    vector<vector<shared_ptr<char>>> board_;
+
+    vector<vector<unique_ptr<char>>> board_;
 };
 
 #endif // GAMEBOARD_HH

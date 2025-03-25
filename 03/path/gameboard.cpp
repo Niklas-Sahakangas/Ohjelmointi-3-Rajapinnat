@@ -3,7 +3,7 @@
 
 using namespace std;
 
-GameBoard::GameBoard():board_(ROWS, vector<shared_ptr<char>>(COLUMNS, nullptr))
+GameBoard::GameBoard():board_(ROWS, vector<unique_ptr<char>>(COLUMNS, nullptr))
 {
     // Alustetaan pelilauta siten, että jokaista mahdollista paikkaa esitetään merkillä o.
 
@@ -15,7 +15,7 @@ GameBoard::GameBoard():board_(ROWS, vector<shared_ptr<char>>(COLUMNS, nullptr))
                 board_[row][col] = nullptr;
             }
             else{
-                board_[row][col] = make_shared<char>(' ');
+                board_[row][col] = make_unique<char>(' ');
             }
         }
     }
@@ -46,10 +46,8 @@ void GameBoard::print() const
 
             if (board_.at(row).at(column) == nullptr) {
                 cout << "o ";
-            } else if (board_.at(row).at(column)) {
+            } else{
                 cout << *board_.at(row).at(column) << " ";
-            } else {
-                cout << "  ";
             }
         }
         cout << "|" << endl;
@@ -59,12 +57,32 @@ void GameBoard::print() const
 
 bool GameBoard::isGameOver() const
 {
+    // Jos ensimmäinen rivi ei ole punainen ja viimeinen vihreä,
+    // peli ei ole loppunut.
 
+    for (unsigned int i = 0; i < COLUMNS; ++i){
+        if (*board_[0][i] != 'R' or *board_[4][i] != 'G') {
+            return false;
+        }
+    }
+    return true;
 }
 
 bool GameBoard::isValidLocations(const Location &start, const Location &destination) const
 {
+    // Tarkastetaan, että piste pelialueella
+    if(start.x >= ROWS or destination.x >= ROWS or
+        start.y >= COLUMNS or destination.y >= COLUMNS){
+        return false;
+    }
 
+    // Lähtöpisteessä pitää olla pelinappula ja toinen piste tyhjä´
+    if ((*board_.at(start.x).at(start.y) == 'G' or
+        *board_.at(start.x).at(start.y) == 'R') and
+        !board_.at(destination.x).at(destination.y)) {
+        return true;
+    }
+    return false;
 }
 
 bool GameBoard::move(const Location &start, const Location &destination)
