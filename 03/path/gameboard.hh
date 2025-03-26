@@ -64,6 +64,9 @@ public:
     bool isValidLocations(const Location& start,
                           const Location& destination) const;
 
+    bool is_path_available(const Location& start,
+                           const Location& destination) const;
+
 
     // If possible, move a button from the start location to the destination
     // one. A move may consists of horizontal and vertical steps.
@@ -74,7 +77,7 @@ public:
 
 private:
 
-    vector<vector<unique_ptr<char>>> board_;
+    vector<vector<shared_ptr<char>>> board_;
 };
 
 #endif // GAMEBOARD_HH

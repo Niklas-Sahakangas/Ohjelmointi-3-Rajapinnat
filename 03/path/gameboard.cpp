@@ -1,9 +1,9 @@
 #include "gameboard.hh"
 #include "iostream"
-
+#include "algorithm"
 using namespace std;
 
-GameBoard::GameBoard():board_(ROWS, vector<unique_ptr<char>>(COLUMNS, nullptr))
+GameBoard::GameBoard():board_(ROWS, vector<shared_ptr<char>>(COLUMNS, nullptr))
 {
     // Alustetaan pelilauta siten, että jokaista mahdollista paikkaa esitetään merkillä o.
 
@@ -21,10 +21,12 @@ GameBoard::GameBoard():board_(ROWS, vector<unique_ptr<char>>(COLUMNS, nullptr))
     }
 }
 
+
 GameBoard::~GameBoard()
 {
 
 }
+
 
 void GameBoard::initialFill() {
 
@@ -33,6 +35,7 @@ void GameBoard::initialFill() {
         board_[4][i] = make_unique<char>('R');
     }
 }
+
 
 void GameBoard::print() const
 {
@@ -55,12 +58,18 @@ void GameBoard::print() const
     cout << "===============" << endl;
 }
 
+
 bool GameBoard::isGameOver() const
 {
     // Jos ensimmäinen rivi ei ole punainen ja viimeinen vihreä,
     // peli ei ole loppunut.
 
     for (unsigned int i = 0; i < COLUMNS; ++i){
+
+        if (!board_[0][i] or !board_[4][i]) {
+            return false;
+        }
+
         if (*board_[0][i] != 'R' or *board_[4][i] != 'G') {
             return false;
         }
@@ -68,24 +77,94 @@ bool GameBoard::isGameOver() const
     return true;
 }
 
+
 bool GameBoard::isValidLocations(const Location &start, const Location &destination) const
 {
     // Tarkastetaan, että piste pelialueella
-    if(start.x >= ROWS or destination.x >= ROWS or
-        start.y >= COLUMNS or destination.y >= COLUMNS){
+    if(start.y >= ROWS or destination.y >= ROWS or
+       start.x >= COLUMNS or destination.x >= COLUMNS){
         return false;
     }
 
     // Lähtöpisteessä pitää olla pelinappula ja toinen piste tyhjä´
-    if ((*board_.at(start.x).at(start.y) == 'G' or
-        *board_.at(start.x).at(start.y) == 'R') and
-        !board_.at(destination.x).at(destination.y)) {
+    if ((*board_.at(start.y).at(start.x) == 'G' or
+        *board_.at(start.y).at(start.x) == 'R') and
+        !board_.at(destination.y).at(destination.x)) {
         return true;
     }
+
     return false;
 }
 
+
 bool GameBoard::move(const Location &start, const Location &destination)
 {
+    if (!isValidLocations(start, destination) or
+        !is_path_available(start, destination)){
+        return false;
+    }
+
+    auto& previous = board_.at(start.y).at(start.x);
+
+    board_.at(destination.y).at(destination.x) = std::move(previous);
+
     return true;
+}
+
+
+bool GameBoard::is_path_available(const Location &start, const Location &destination) const
+{
+    vector<pair<int,int>> possible_directions = {{1,0}, {-1,0}, {0,1}, {0,-1}};
+
+    auto current_position = start;
+    vector<pair<int,int>> already_visited = {{start.x, start.y}};
+    int steps_taken = 0;
+
+    while(steps_taken <= 9) {
+
+        bool moved = false; // Tähän tallennetaan liikkuiko pelinappula
+
+        if (steps_taken == 9){
+            return true;
+        }
+
+        for (auto direction : possible_directions) {
+            int new_x = current_position.x + direction.first;
+            int new_y = current_position.y + direction.second;
+
+            pair<int,int> new_position = {new_x, new_y};
+
+            // Tarkistetaan, että uudet koordinaatit ovat laudan sisällä
+            if (new_x < 0 or new_x >= 4 or new_y < 0 or new_y >= 5) {
+                continue;
+            }
+
+            // Tarkistetaan, että seuraava paikka on tyhjä ja ettei siinä ole käyty
+            if (board_.at(new_y).at(new_x) == nullptr) {
+
+                auto it = find(already_visited.begin(), already_visited.end(), new_position);
+                if (it != already_visited.end()) {
+                    already_visited.erase(it); // Sallitaan uudelleenkäynti
+                }
+
+                already_visited.push_back(new_position);
+
+                current_position.x = new_x;
+                current_position.y = new_y;
+
+                moved = true;
+                ++steps_taken;
+
+                // Jos saavuttiin kohteeseen, palautetaan true
+                if (current_position.x == destination.x && current_position.y == destination.y) {
+                    return true;
+                }
+                break;
+            }
+        }
+        if (!moved) {
+            return false;
+        }
+    }
+    return false;
 }
