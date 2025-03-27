@@ -3,9 +3,9 @@
  * Kuvaus:
  *  Ohjelma toteuttaa Polku-älypelin. Pelilauta on kooltaan ROWS x COLUMNS
  * (5x4), ja joka kierroksella pelaaja antaa lähtö- ja kohdepisteet (yhteensä
- * neljä lukua), minkä jälkeen kyseinen nappula siirretään kohdepisteeseen
- * (mikäli mahdollista). Ohjelma tarkistaa, voidaanko käyttäjän antama siirto
- * tehdä.
+ * neljä lukua), minkä jälkeen kyseinen nappula siirretään kohdepisteeseen,
+ * jos kohde piste on pelialueella ja se on tyhjä. Ohjelma tarkistaa,
+ * voidaanko käyttäjän antama siirto tehdä.
  *  Aluksi kaikki vihreät nappulat ovat ylimmällä rivillä ja kaikki punaiset
  * nappulat alimmalla. Peli päättyy, kun kaikki vihreät nappulat on siirretty
  * alimmalle riville ja kaikki punaiset ylimmälle. Nappulat eivät saa hyppiä
@@ -16,13 +16,14 @@
  *
  * Ohjelman kirjoittaja
  * Nimi: Niklas Sahakangas
- * Opiskelijanumero:
+ * Opiskelijanumero: 152132729
  * Käyttäjätunnus: sknisa
  * E-Mail: niklas.sahakangas@tuni.fi
  * Palautteen kieli (fi/en): fi
  *
  * Huomioita ohjelmasta ja sen toteutuksesta:
- *
+ * Pisimmillään yksi siirto voi olla 9 askelta pitkä, jos jostain syystä tähän
+ * tilanteeseen päästään ohjelma suorittaa siirron onnistuneesti.
  * */
 
 #include "gameboard.hh"

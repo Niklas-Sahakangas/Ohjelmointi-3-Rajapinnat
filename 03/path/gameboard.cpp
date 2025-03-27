@@ -119,7 +119,7 @@ bool GameBoard::is_path_available(const Location &start, const Location &destina
 
     auto current_position = start;
     vector<pair<int,int>> already_visited = {{start.x, start.y}};
-    int steps_taken = 0;
+    int steps_taken = 0; // Tähän tallennetaan kuljetut askeleet
 
     while(steps_taken <= 9) {
 
@@ -130,6 +130,7 @@ bool GameBoard::is_path_available(const Location &start, const Location &destina
         }
 
         for (auto direction : possible_directions) {
+
             int new_x = current_position.x + direction.first;
             int new_y = current_position.y + direction.second;
 
