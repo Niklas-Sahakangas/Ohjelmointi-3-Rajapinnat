@@ -64,14 +64,23 @@ public:
     bool isValidLocations(const Location& start,
                           const Location& destination) const;
 
+
+    /* Funktio tarkastaa onko reitti pisteiden välillä sallittu ja palauttaa tiedon, jos
+     * ehdot toteutuvat. Funktio pitää kirjaa myös ennen kuljetuista pisteistä, jotta vältetään
+     * paluu samaan ruutuun josta lähdettiin. Funktio myös palauttaa onnistuneesti, jos askelien
+     * määrä saavuttaa 9 (pelilaudalla pisin matka, jonka voi kulkea esteittä on 9).
+     * param: Location start, Location destination
+     * return: true tai false
+     */
     bool is_path_available(const Location& start,
                            const Location& destination) const;
 
 
-    // If possible, move a button from the start location to the destination
-    // one. A move may consists of horizontal and vertical steps.
-    // Return true, if move is possible, i.e. if there is a path between
-    // the given locations.
+    /* Funktio tarkastaa onko pisteet sallittuja ja onko reitti niiden
+     * välillä sallittu ja siirtää pistettä, jos molemmat ehdot toteutuvat.
+     * param: Location start, Location destination
+     * return: true tai false
+     */
     bool move(const Location& start, const Location& destination);
 
 

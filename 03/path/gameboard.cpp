@@ -11,6 +11,7 @@ GameBoard::GameBoard():board_(ROWS, vector<shared_ptr<char>>(COLUMNS, nullptr))
 
         for (unsigned int col = 0; col < COLUMNS; ++col){
 
+            // Tarkastetaan, että piste on halutulla pelilaudalla
             if (row == 0 or row == 4 or col == 1 or (row ==2 and col == 2)){
                 board_[row][col] = nullptr;
             }
@@ -86,14 +87,14 @@ bool GameBoard::isValidLocations(const Location &start, const Location &destinat
         return false;
     }
 
-    // Lähtöpisteessä pitää olla pelinappula ja toinen piste tyhjä´
-    if ((*board_.at(start.y).at(start.x) == 'G' or
-        *board_.at(start.y).at(start.x) == 'R') and
-        !board_.at(destination.y).at(destination.x)) {
-        return true;
+    // Lähtöpisteessä pitää olla pelinappula ja toinen piste tyhjä
+    if (!board_.at(start.y).at(start.x) or
+        (*board_.at(start.y).at(start.x) != 'G' && *board_.at(start.y).at(start.x) != 'R') or
+        (board_.at(destination.y).at(destination.x) != nullptr)) {
+        return false;
     }
 
-    return false;
+    return true;
 }
 
 
@@ -139,12 +140,12 @@ bool GameBoard::is_path_available(const Location &start, const Location &destina
                 continue;
             }
 
-            // Tarkistetaan, että seuraava paikka on tyhjä ja ettei siinä ole käyty
+            // Tarkistetaan, että seuraava paikka on tyhjä
             if (board_.at(new_y).at(new_x) == nullptr) {
 
                 auto it = find(already_visited.begin(), already_visited.end(), new_position);
                 if (it != already_visited.end()) {
-                    already_visited.erase(it); // Sallitaan uudelleenkäynti
+                    already_visited.erase(it); // Sallitaan uudelleenkäynti seuraavalla kierroksella
                 }
 
                 already_visited.push_back(new_position);
