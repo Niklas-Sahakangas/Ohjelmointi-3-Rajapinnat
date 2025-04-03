@@ -60,7 +60,6 @@ void BaseGame::printGameName() const
 unsigned int BaseGame::roundWinner(const std::string& word1,
                                    const std::string& word2) const
 {
-    //std::cout << "BaseGame::roundWinner" << std::endl;
     if(word1.size() > word2.size())
     {
         return 1;
