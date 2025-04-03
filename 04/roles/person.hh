@@ -4,6 +4,7 @@
 #include "role.hh"
 #include <string>
 #include <vector>
+#include <iostream>
 
 class Person
 {

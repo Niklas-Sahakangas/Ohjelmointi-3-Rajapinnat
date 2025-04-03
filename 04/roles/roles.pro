@@ -9,7 +9,8 @@ SOURCES += \
         player.cpp \
         programmer.cpp \
         role.cpp \
-        student.cpp
+        student.cpp \
+
 
 HEADERS += \
     person.hh \

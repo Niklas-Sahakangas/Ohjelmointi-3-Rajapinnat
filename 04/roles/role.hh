@@ -1,7 +1,8 @@
 #ifndef ROLE_HH
 #define ROLE_HH
+#include "iostream"
 
-
+class Person;
 class Role
 {
 public:
