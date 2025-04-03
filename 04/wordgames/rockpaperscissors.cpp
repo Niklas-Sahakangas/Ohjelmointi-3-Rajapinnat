@@ -23,6 +23,9 @@ unsigned int RockPaperScissors::roundWinner(const std::string &word1, const std:
     bool valid1 = (word1 == valid[0] || word1 == valid[1] || word1 == valid[2]);
     bool valid2 = (word2 == valid[0] || word2 == valid[1] || word2 == valid[2]);
 
+    if (!valid1 and !valid2) {
+        return 0;
+    }
     if (!valid1) {
         return 2;
     }
