@@ -20,7 +20,6 @@ void Person::print(std::ostream &output) const
 {
     for (const Role* role : roles_) {
         role->print(output);
-        output << std::endl;
     }
 }
 

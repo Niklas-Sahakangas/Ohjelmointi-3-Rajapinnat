@@ -2,7 +2,7 @@
 #define ROLE_HH
 #include "iostream"
 
-class Person;
+
 class Role
 {
 public:
@@ -14,7 +14,7 @@ public:
 
     // Prints the role in the format:
     // Role started at <from_year_>
-    /* virtual */ void print(std::ostream& output) const;
+    void print(std::ostream& output) const;
 
 private:
     int from_year_;

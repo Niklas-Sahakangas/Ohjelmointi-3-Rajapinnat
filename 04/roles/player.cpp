@@ -20,5 +20,7 @@ void Player::print(ostream &output) const
     if (instrument_.empty()){
         output << "No instrument" << endl;
     }
+    else{
     output << "Instrument to be played: " << instrument_ << endl;
+    }
 }
