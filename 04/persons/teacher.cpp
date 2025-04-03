@@ -4,12 +4,12 @@
 Teacher::Teacher(const std::string& name, int age,
                  const std::string office_num) : Person(name, age), office_num_(office_num)
 {
-
+    std::cout << "Teacher created: " << Person::get_name() << std::endl;
 }
 
 Teacher::~Teacher()
 {
-
+    std::cout << "Teacher destructed: " << Person::get_name() << std::endl;
 }
 
 void Teacher::change_room(const string &new_room)
