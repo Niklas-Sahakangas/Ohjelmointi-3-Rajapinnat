@@ -8,8 +8,8 @@ Owl::~Owl()
 {
 }
 
-void Owl::vocalize()
+void Owl::vocalize(std::ostream &output) const
 {
-    std::cout << "Hoo hoo!" << std::endl;
+    output << "Hoo hoo!" << std::endl;
 }
 

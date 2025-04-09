@@ -8,7 +8,7 @@ class Cockatoo: public Bird
 public:
     Cockatoo();
     virtual ~Cockatoo();
-    virtual void vocalize();
+    virtual void vocalize(std::ostream& output) const;
 private:
 
 };

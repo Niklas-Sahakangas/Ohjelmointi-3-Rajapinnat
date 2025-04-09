@@ -7,7 +7,7 @@ class Owl: public Bird
 public:
     Owl();
     virtual ~Owl();
-    virtual void vocalize();
+    virtual void vocalize(std::ostream& output) const;
 private:
     // attributes
 };

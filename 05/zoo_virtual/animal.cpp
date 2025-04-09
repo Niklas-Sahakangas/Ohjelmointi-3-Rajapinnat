@@ -26,7 +26,5 @@ void Animal::print_location(std::ostream &output) const
 
 }
 
-void Animal::vocalize()
-{
-}
+
 

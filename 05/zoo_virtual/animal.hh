@@ -12,7 +12,7 @@ public:
     virtual ~Animal();
     void move(int x, int y, std::ostream& output);
     void print_location(std::ostream& output) const;
-    void virtual vocalize() = 0;
+    virtual void vocalize(std::ostream& output) const = 0;
 private:
     int x_;
     int y_;

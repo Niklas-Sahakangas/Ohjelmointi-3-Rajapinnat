@@ -7,7 +7,7 @@ class Elephant: public Mammal
 public:
     Elephant();
 
-    virtual void vocalize();
+    virtual void vocalize(std::ostream& output) const;
 
 private:
 

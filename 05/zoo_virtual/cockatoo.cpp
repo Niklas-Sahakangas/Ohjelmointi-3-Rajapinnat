@@ -10,8 +10,8 @@ Cockatoo::~Cockatoo()
     
 }
 
-void Cockatoo::vocalize()
+void Cockatoo::vocalize(std::ostream& output) const
 {
-    std::cout << "Kee-ow kee-ow!" << std::endl;
+    output << "Kee-ow kee-ow!" << std::endl;
 }
 

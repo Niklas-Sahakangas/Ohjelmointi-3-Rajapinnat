@@ -14,7 +14,7 @@ int main()
     owl.fly(56, 23, 6, std::cout);
     owl.print_location(std::cout);
     owl.print_altitude(std::cout);
-    owl.vocalize();
+    owl.vocalize(std::cout);
 
 
     std::cout << std::endl << "Elephant" << std::endl;
@@ -23,7 +23,7 @@ int main()
     elephant.move(1, 2, std::cout);
     elephant.print_location(std::cout);
     elephant.suckle(std::cout);
-    elephant.vocalize();
+    elephant.vocalize(std::cout);
 
 
     std::cout << std::endl << "Cockatoo" << std::endl;
@@ -33,7 +33,7 @@ int main()
     cockatoo.fly(63, 1, 10, std::cout);
     cockatoo.print_location(std::cout);
     cockatoo.print_altitude(std::cout);
-    cockatoo.vocalize();
+    cockatoo.vocalize(std::cout);
 
     return 0;
 }

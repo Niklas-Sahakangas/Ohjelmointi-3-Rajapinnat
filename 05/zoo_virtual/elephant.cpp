@@ -5,9 +5,9 @@ Elephant::Elephant()
     
 }
 
-void Elephant::vocalize()
+void Elephant::vocalize(std::ostream &output) const
 {
-    std::cout << "Baraag baraag!" << std::endl;
+    output << "Baraag baraag!" << std::endl;
 }
 
 
