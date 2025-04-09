@@ -14,12 +14,18 @@ CreditAccount::~CreditAccount()
 bool CreditAccount::take_money(double amount)
 {
     if (amount <= 0) {
+        std::cout << "ERROR! Cannot take money: invalid amount\n";
         return false;
     }
-    if (get_accountBalance() - amount < -credit_limit_) {
-        std::cout << "ERROR! Cannot take money: credit limit overflow" << std::endl;
+
+    double current_balance = get_accountBalance();
+    if ((current_balance - amount) < -credit_limit_) {
+        std::cout << "ERROR! Cannot take money: credit limit overflow\n";
+        return false;
     }
-    Account::take_money(amount);
+
+    // Suorita nosto vähentämällä saldoa
+    account_balance -= amount;
     return true;
 }
 

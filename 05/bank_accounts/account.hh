@@ -40,6 +40,8 @@ public:
     void print_iban() const;
 
     double get_accountBalance() const;
+protected:
+    double account_balance;
 
 private:
     // Generates IBAN (based on running_number_ below).
@@ -55,8 +57,6 @@ private:
 
     std::string owner_;
     std::string iban_;
-
-    double account_balance;
 
 };
 
