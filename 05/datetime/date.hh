@@ -11,9 +11,11 @@ class Date
 public:
     Date(int year, int month, int day);
 
-    int get_year();
-    int get_month();
-    int get_day();
+    int getYear();
+    int getMonth();
+    int getDay();
+    bool isLeapYear(int year);
+    int daysInMonth(int year, int month);
     virtual string toString();
 
 private:
