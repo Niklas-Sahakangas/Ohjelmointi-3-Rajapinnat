@@ -34,7 +34,7 @@ std::string Shape::get_color()
 
 void Shape::print(int running_number)
 {
-    std::cout << "Shape " << running_number << std::endl;
+    std::cout << "Shape " << running_number << ":"<< std::endl;
 }
 
 

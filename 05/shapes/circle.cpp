@@ -26,7 +26,7 @@ void Circle::print(int running_number)
 {
     Shape::print(running_number);
 
-    std::cout << get_color() <<" with radius "<< radius_ << std::endl;
+    std::cout << get_color() <<" circle with radius "<< radius_ << std::endl;
     std::cout << "Area: " << area() << std::endl;
     std::cout << "Circumference: " << circumference() << std::endl;
 

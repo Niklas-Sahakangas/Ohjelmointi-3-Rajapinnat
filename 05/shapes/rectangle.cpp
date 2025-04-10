@@ -25,7 +25,7 @@ void Rectangle::print(int running_number)
 {
     Shape::print(running_number);
 
-    std::cout << Shape::get_color() <<" with width "<< width_ << " and height "  << height_ << std::endl;
+    std::cout << Shape::get_color() <<" rectangle with width "<< width_ << " and height "  << height_ << std::endl;
     std::cout << "Area: " << area() << std::endl;
     std::cout << "Circumference: " << circumference() << std::endl;
 
