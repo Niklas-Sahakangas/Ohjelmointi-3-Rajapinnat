@@ -60,6 +60,7 @@ int main()
         cout << "File not found" << endl;
         return EXIT_FAILURE;
     }
+    cout << "" << endl;
     string line = "";
 
     vector<shared_ptr<Shape>> shapes;
