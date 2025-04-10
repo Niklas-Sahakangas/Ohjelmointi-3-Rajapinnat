@@ -29,7 +29,7 @@ public:
     void paint(char color);
 
 
-   std::string get_color();
+   Color get_color();
 
     double virtual area() = 0;
 

@@ -26,9 +26,9 @@ void Shape::paint(char color)
     }
 }
 
-std::string Shape::get_color()
+Color Shape::get_color()
 {
-    return COLOR_NAMES.at(color_);
+    return color_;
 }
 
 
