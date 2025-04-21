@@ -20,6 +20,11 @@ void MainWindow::calculateBMI()
     bool weightOk, heightOk;
     float weight = ui->weightLineEdit->text().toFloat(&weightOk);
     float height = ui->heightLineEdit->text().toFloat(&heightOk) / 100; // cm -> m
+    if (!weightOk || !heightOk || height == 0) {
+        ui->resultLabel->setText("Cannot count");
+        ui->infoTextBrowser->setText("");
+        return;
+    }
 
     // Laske BMI
     float bmi = weight / (height * height);
