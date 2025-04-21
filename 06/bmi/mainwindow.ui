@@ -138,16 +138,6 @@
      <string>Info:</string>
     </property>
    </widget>
-   <widget class="QLineEdit" name="infoTextBrowser">
-    <property name="geometry">
-     <rect>
-      <x>240</x>
-      <y>180</y>
-      <width>141</width>
-      <height>61</height>
-     </rect>
-    </property>
-   </widget>
    <widget class="QPushButton" name="closeButton">
     <property name="geometry">
      <rect>
@@ -159,6 +149,16 @@
     </property>
     <property name="text">
      <string>Close</string>
+    </property>
+   </widget>
+   <widget class="QTextBrowser" name="infoTextBrowser">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>180</y>
+      <width>161</width>
+      <height>91</height>
+     </rect>
     </property>
    </widget>
   </widget>
