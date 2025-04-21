@@ -56,6 +56,30 @@ void MainWindow::intialize_layout()
     connect(greenSlider_, &QSlider::valueChanged, this, &MainWindow::onColorChanged);
     connect(blueSlider_, &QSlider::valueChanged, this, &MainWindow::onColorChanged);
 
+    spinBoxRed_ = new QSpinBox(this);
+    spinBoxRed_->setObjectName("spinBoxRed");
+    spinBoxRed_->setRange(0, RGB_VALUE_MAX);
+    gLayout->addWidget(spinBoxRed_, 0, 2);
+
+    spinBoxGreen_ = new QSpinBox(this);
+    spinBoxGreen_->setObjectName("spinBoxGreen");
+    spinBoxGreen_->setRange(0, RGB_VALUE_MAX);
+    gLayout->addWidget(spinBoxGreen_, 1, 2);
+
+    spinBoxBlue_ = new QSpinBox(this);
+    spinBoxBlue_->setObjectName("spinBoxBlue");
+    spinBoxBlue_->setRange(0, RGB_VALUE_MAX);
+    gLayout->addWidget(spinBoxBlue_, 2, 2);
+
+    connect(redSlider_, &QSlider::valueChanged, spinBoxRed_, &QSpinBox::setValue);
+    connect(spinBoxRed_, QOverload<int>::of(&QSpinBox::valueChanged), redSlider_, &QSlider::setValue);
+
+    connect(greenSlider_, &QSlider::valueChanged, spinBoxGreen_, &QSpinBox::setValue);
+    connect(spinBoxGreen_, QOverload<int>::of(&QSpinBox::valueChanged), greenSlider_, &QSlider::setValue);
+
+    connect(blueSlider_, &QSlider::valueChanged, spinBoxBlue_, &QSpinBox::setValue);
+    connect(spinBoxBlue_, QOverload<int>::of(&QSpinBox::valueChanged), blueSlider_, &QSlider::setValue);
+
     setCentralWidget(central);
 }
 
