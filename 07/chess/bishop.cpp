@@ -5,11 +5,6 @@ Bishop::Bishop(ChessColor col) : ChessPiece(col, BISHOP, "bishop")
 
 }
 
-Bishop::~Bishop()
-{
-
-}
-
 set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
 {
     set<Coord> moves;
@@ -34,7 +29,7 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
     return moves;
 }
 
-void Knight::check_move(const ChessBoard &board, const Coord &dest, set<Coord> &moves) const
+void Bishop::check_move(const ChessBoard &board, const Coord &dest, set<Coord> &moves) const
 {
     // Add the move, if the square is in bounds, it's empty or there is an enemy piece
     if (board.coord_in_bounds(dest))
