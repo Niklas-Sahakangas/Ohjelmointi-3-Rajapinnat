@@ -16,7 +16,7 @@ public:
     virtual ~Queen() = default;
 
     virtual set<Coord> get_allowed_moves(ChessBoard const& board) const override;
-
+    void check_move(const ChessBoard &board, const Coord &dest, set <Coord> &moves) const;
 private:
 
 };
