@@ -16,11 +16,13 @@ public:
 
 private:
     void ChessBoard();
+    void initializePieces();
+    void drawPieces();
 
     QWidget* centralWidget_;
     QGridLayout* layout_;
     vector<QLabel*> boardSquares_;
+    map<int, map<int, pair<QString, QString>>> piecePositions_;
 };
 
-
-#endif // MAINWINDOW_HH
+#endif
