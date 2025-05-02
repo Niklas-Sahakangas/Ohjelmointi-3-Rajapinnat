@@ -10,7 +10,7 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
     set<Coord> moves;
     auto [row, col] = get_position();
 
-    // Liike oikealle/ylös
+    // Oikea-ylä
     for (int i = 1; row - i >= 0 && col + i < 8; ++i) {
         Coord dest = {row - i, col + i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
@@ -18,25 +18,25 @@ set<Coord> Bishop::get_allowed_moves(const ChessBoard &board) const
         if (piece != nullptr) break;
     }
 
-    // Liike vasemmalle/ylös
-    for (int i = 1; row - i >= 0 && col - i < 8; ++i) {
-        Coord dest = {row - i, col + i};
+    // Vasen-ylä
+    for (int i = 1; row - i >= 0 && col - i >= 0; ++i) {
+        Coord dest = {row - i, col - i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;
     }
 
-    // Liike alas/oikealle
-    for (int i = 1; row + i >= 0 && col + i < 8; ++i) {
-        Coord dest = {row - i, col + i};
+    // Oikea-ala
+    for (int i = 1; row + i < 8 && col + i < 8; ++i) {
+        Coord dest = {row + i, col + i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;
     }
 
-    // Liike ylös/vasemmalle
-    for (int i = 1; row + i >= 0 && col - i < 8; ++i) {
-        Coord dest = {row - i, col + i};
+    // Vasen-ala
+    for (int i = 1; row + i < 8 && col - i >= 0; ++i) {
+        Coord dest = {row + i, col - i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;

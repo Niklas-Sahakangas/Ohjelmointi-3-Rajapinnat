@@ -22,7 +22,7 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard &board) const
 
     // Liike vasemmalle/ylös
     for (int i = 1; row - i >= 0 and col - i >= 0; ++i) {
-        Coord dest = {row - i, col + i};
+        Coord dest = {row + i, col + i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;
@@ -30,7 +30,7 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard &board) const
 
     // Liike alas/oikealle
     for (int i = 1; row + i < 8 and col + i < 8; ++i) {
-        Coord dest = {row - i, col + i};
+        Coord dest = {row + i, col + i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;
@@ -38,7 +38,7 @@ set<Coord> Queen::get_allowed_moves(const ChessBoard &board) const
 
     // Liike alas/vasemmalle
     for (int i = 1; row + i < 8 and col - i >= 0; ++i) {
-        Coord dest = {row - i, col + i};
+        Coord dest = {row + i, col - i};
         shared_ptr<ChessPiece> piece = board.get_piece_at(dest);
         check_move(board, dest, moves);
         if (piece != nullptr) break;

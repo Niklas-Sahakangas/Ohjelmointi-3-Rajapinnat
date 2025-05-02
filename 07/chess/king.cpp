@@ -1,4 +1,5 @@
 #include "king.hh"
+#include <vector>
 
 King::King(ChessColor col) : ChessPiece(col, KING, "king")
 {
@@ -9,7 +10,6 @@ set<Coord> King::get_allowed_moves(const ChessBoard &board) const
 {
     set<Coord> moves;
     auto [row, col] = get_position();
-
     // alas
     check_move(board, {row + 1, col}, moves);
 
@@ -36,6 +36,7 @@ set<Coord> King::get_allowed_moves(const ChessBoard &board) const
 
     return moves;
 }
+
 
 void King::check_move(const ChessBoard &board, const Coord &dest, set<Coord> &moves) const
 {
