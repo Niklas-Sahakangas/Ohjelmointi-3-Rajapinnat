@@ -1,0 +1,33 @@
+Ohjelman kirjoittaja
+Nimi: Niklas Sahakangas
+Opiskelijanumero: 152132729
+Käyttäjätunnus: sknisa
+E-Mail: niklas.sahakangas@tuni.fi
+Palautteen kieli (fi/en): fi
+
+Käyttöohje shakkipeliin
+
+Pelin idea
+
+Shakkipelin ideana on liikuttaa pelin nappuloita siihen tilanteeseen,
+että vastustajan kuningas ei pysty liikkumaan tullakseen syödyksi. Sotilas on ainoa hahmo,
+joka ei pysty syömään toisia hahmoja.
+
+Pelinappulat ja niiden liikkumissuunnat:
+
+Sotilas (Eteenpäin, ensimmäisellä kerralla voi ottaa kaksi askelta)
+Ratsu (kaksi ruutua vaaka- tai pystysuunnassa, ja yksi ruutu kohtisuorassa sivulle)
+Torni (vaaka- tai pystysuunnassa niin pitkälle kuin sillä on tilaa)
+Lähetti (liikkuu diagonaalisesti niin pitkälle kuin sillä on tilaa)
+Kuningatar (liikkuu vaaka- tai pystysuoraan tai diagonaalisesti niin pitkälle kuin sillä on tilaa)
+Kuningas (liikkuu tasan yhden ruudun mihin tahansa suuntaan)
+
+Shakkipeli Chess
+
+Shakkipeli avautuu erilliselle tiedostolle, jota suositellaan käyttämään avaamatta
+peliä koko näytölle. Pelilaudan alta löytyy infoteksti, josta voi seurata pelin tilannetta
+siirtojen mukaan. Lisäksi pelin sulkunappi ja uuden pelin aloitusnappi löytyvät shakkilaudan
+alta.
+
+Nappeja voi siirtää ensin klikkaamalla haluamaansa nappia ja sen jälkeen paikkaa, johon napin
+haluaa siirtää. Nappi siirtyy, jos siirto on sääntöjen mukaan mahdollinen.

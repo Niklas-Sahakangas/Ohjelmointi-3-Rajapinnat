@@ -40,3 +40,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 RESOURCES += \
     chess_icons.qrc
+
+DISTFILES += \
+    instructions.txt

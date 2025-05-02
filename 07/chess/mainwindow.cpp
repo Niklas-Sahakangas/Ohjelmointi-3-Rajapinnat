@@ -3,9 +3,9 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    ChessBoard();      // Luo lauta ja napit
-    game_.start_game(); // Alusta peli
-    update_board();    // Piirrä pelilauta
+    ChessBoard();
+    game_.start_game();
+    update_board();
 }
 
 MainWindow::~MainWindow()
@@ -15,18 +15,21 @@ MainWindow::~MainWindow()
 
 void MainWindow::square_click(int x)
 {
+    // Tarkastetaan onko peli käynnissä
     if(game_.get_game_state() != IN_PROGRESS){
         return;
     }
 
+    // Lasketaan ruudulle koordinaatit ja tallennetaan tieto
     int row = x / BOARD_SIZE;
     int col = x % BOARD_SIZE;
 
     Coord click = {row, col};
 
+    // Tarkastetaan onko ruudussa nappulaa
     shared_ptr<ChessPiece> piece = game_.get_board().get_piece_at(click);
 
-
+    // Tarkastetaan kuuluko pelaajalle tietty nappula
     if (piece and piece->get_color() == game_.get_current_turn()){
 
         coordinates_ = click;
@@ -54,9 +57,9 @@ void MainWindow::square_click(int x)
 
 void MainWindow::restart_game_button()
 {
-    game_.start_game();
+    game_.start_game(); // Aloitetaan uusi peli
     coordinates_ = NULL_COORD;
-    available_move_.clear();
+    available_move_.clear(); // Tyhjennetään aikaisempi data
     update_board();
 }
 
@@ -71,6 +74,7 @@ void MainWindow::ChessBoard()
     layout_ = new QGridLayout(centralWidget_);
     layout_->setSpacing(0);
 
+    // Luodaan for silmukalla shakkilaudan pohja (8x).
     for (int row = 0; row < BOARD_SIZE; ++row) {
         for (int col = 0; col < BOARD_SIZE; ++col) {
             QPushButton* square = new QPushButton(this);
@@ -81,20 +85,23 @@ void MainWindow::ChessBoard()
 
             layout_->addWidget(square, row, col);
 
+            // Yhdistetään klikkaus shakkilaudan jokaiseen ruutuun
             connect(square, &QPushButton::clicked, [this, index]() {
                 square_click(index);
             });
         }
     }
 
-    // Info-teksti ja napit
+    // Info-teksti ja painikkeet
     info_label_ = new QLabel("Vuorossa: Valkoinen", this);
     restart_button_ = new QPushButton("Aloita alusta", this);
     quit_button_ = new QPushButton("Lopeta", this);
 
+    // Toimintojen yhdistäminen
     connect(restart_button_, &QPushButton::clicked, this, &MainWindow::restart_game_button);
     connect(quit_button_, &QPushButton::clicked, this, &MainWindow::quit_game_button);
 
+    // Lisätään napit
     layout_->addWidget(info_label_, BOARD_SIZE, 0, 1, 4);
     layout_->addWidget(restart_button_, BOARD_SIZE, 4, 1, 2);
     layout_->addWidget(quit_button_, BOARD_SIZE, 6, 1, 2);
@@ -110,6 +117,7 @@ bool MainWindow::is_marked()
 
 void MainWindow::update_board()
 {
+    // Käydään läpi jokainen shakkilaudan ruutu ja asetetaan sopiva kuva
     for (int row = 0; row < BOARD_SIZE; ++row) {
         for (int col = 0; col < BOARD_SIZE; ++col) {
             Coord coord = {row, col};
@@ -118,9 +126,9 @@ void MainWindow::update_board()
             QString iconPath = get_piece_icon(coord);
             QIcon icon(iconPath);
             square->setIcon(icon);
-            square->setIconSize(QSize(60, 60)); // mukauta nappulan koon mukaan
+            square->setIconSize(QSize(60, 60)); // tehdään nappulasta 60x60
 
-
+            // Asetetaan ruudun väri
             if ((row + col) % 2 == 0) {
                 square->setStyleSheet("background-color: white;");
             } else {
@@ -129,7 +137,7 @@ void MainWindow::update_board()
         }
     }
 
-    // Päivitä teksti tarvittaessa
+    // Päivitetään infotekstiä pelin tilanteen mukaan
     if (game_.get_game_state() != IN_PROGRESS) {
         if (game_.get_game_state() == WHITE_WIN) {
             info_label_->setText("Valkoinen voitti!");
@@ -147,22 +155,24 @@ void MainWindow::update_board()
 QString MainWindow::get_piece_icon(Coord coord)
 {
     auto piece = game_.get_board().get_piece_at(coord);
+
+    // jos ei nappulaa ruudussa, palautetaan tyhjä.
     if (!piece) {
         return ":/pieces/empty.png";
     }
 
+    // Etsitään nappulan tyyppi
     static const QStringList pieceNames = {
         "pawn", "rook", "king", "bishop", "queen", "knight"
     };
     int typeIndex = piece->get_type();
-    if (typeIndex < 0 || typeIndex >= pieceNames.size()) {
-        return ":/pieces/empty.png";
-    }
 
+    // Määritetään ruudun ja nappulan väri
     QString pieceType = pieceNames[typeIndex];
     QString color = (piece->get_color() == WHITE) ? "wt" : "bl";
 
     QString squareColor = ((coord.row + coord.col) % 2 == 0) ? "wt" : "bl";
 
+    // Palautetaan polusta haluttu kuva
     return QString(":/pieces/%1-%2-on-%3.png").arg(color, pieceType, squareColor);
 }
